@@ -11,6 +11,9 @@ if (overlay)
 {
     depth = -999;
     visible = default_visible && !ini_read_real(panel_id, "seen", false);
+    // #Whoops
+    if (!default_visible)
+        ini_key_delete(panel_id, "seen");
 }
 else
     visible = ini_read_real(panel_id, "visible", default_visible);

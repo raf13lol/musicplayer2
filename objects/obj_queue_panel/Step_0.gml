@@ -16,18 +16,26 @@ var previous_vs = vertical_selected;
 var vertical_selected_dir = vertical_selection_update(queue_len + 1, queue_grid_height);
 if (vertical_selected_dir != 0 
     && shift_pressed 
-    && previous_vs > 0 
-    && vertical_selected > 0)
+    && previous_vs > 0)
 {
+    if (vertical_selected == 0)
+    {
+        if (vertical_selected_dir == -1)
+            vertical_selected = queue_len;
+        else
+            vertical_selected = 1;    
+    }
+    
     previous_vs--;
     var vs = vertical_selected - 1;
     
     with (obj_song_player)
     {
-        if (shuffle_mode != shuffle_type.none)
-            array_swap(current_queue_order, previous_vs, vs);
-        else
-            array_swap(current_queue, previous_vs, vs);
+        var array = shuffle_mode != shuffle_type.none ? current_queue_order : current_queue;
+        var song = array[previous_vs];
+        
+        array_delete(array, previous_vs, 1);
+        array_insert(array, vs, song);
         
         if (current_queue_index == previous_vs || current_queue_index == vs)
             current_queue_index ^= (previous_vs ^ vs);

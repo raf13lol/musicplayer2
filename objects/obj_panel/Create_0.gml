@@ -51,7 +51,8 @@ hide = function()
     if (overlay)
     {
         global.panel_overlay_open = false;
-        ini_write_real(panel_id, "seen", true);
+        if (default_visible)
+            ini_write_real(panel_id, "seen", true);
     }
     else
         ini_write_real(panel_id, "visible", visible);

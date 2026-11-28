@@ -1,6 +1,8 @@
 #macro SONGS_INI_FILE "songs.ini"
-#macro PLAYLISTS_INI_FILE "playlists.ini"
 #macro PANELS_INI_FILE "panels.ini"
+
+#macro PLAYLISTS_INI_FILE "playlists.ini"
+#macro PLAYLISTS_DIRECTORY program_directory + "playlists/"
 
 #macro PLAYS_JSON_FILE "plays.json"
 #macro PLAYS_PLAYTIME_NAME "@////playtime////@"

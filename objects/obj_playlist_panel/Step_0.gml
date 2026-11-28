@@ -10,12 +10,13 @@ if (select_pressed && playlists_length > 0)
 {
     var shift_pressed = keyboard_check(vk_shift);
     var playlist_name = global.playlist_names[vertical_selected];
-    var playlist = global.playlists[$ playlist_name];
+    var playlist = global.playlists[$ playlist_name].songs;
     
     with (obj_song_player)
     {
         if (shift_pressed)
         {
+            var previous_size = array_length(current_queue);
             var len = array_length(playlist);
             var changed = false;
             for (var i = 0; i < len; i++)
@@ -28,7 +29,12 @@ if (select_pressed && playlists_length > 0)
                 changed = true;
             }
                 
-            if (changed)
+            if (!changed)
+                break;
+        
+            if (previous_size == 0)
+                event_user(4); // create queue order
+            else    
                 event_user(9); // update queue order
             break;
         }
